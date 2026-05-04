@@ -1,0 +1,20 @@
+import pg from "pg";
+import type { QueryResultRow } from "pg";
+
+const { Pool } = pg;
+
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl:
+    process.env.NODE_ENV === "production"
+      ? { rejectUnauthorized: false }
+      : false,
+});
+
+export async function query<T extends QueryResultRow = QueryResultRow>(
+    text: string,
+    params: unknown[] = []
+) {
+    const result = await pool.query<T>(text, params);
+    return result;
+}

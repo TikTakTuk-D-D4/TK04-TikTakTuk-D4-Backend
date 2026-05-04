@@ -1,15 +1,21 @@
 {
-  "name": "tiktaktuk_be",
-  "version": "1.0.50",
+  "name": "tiktaktuk-be",
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "elysia": "latest"
+    "@elysiajs/cors": "latest",
+    "@elysiajs/jwt": "latest",
+    "elysia": "latest",
+    "pg": "^8.13.0"
   },
   "devDependencies": {
-    "bun-types": "latest"
-  },
-  "module": "src/index.js"
+    "@types/pg": "^8.13.0",
+    "bun-types": "latest",
+    "typescript": "latest"
+  }
 }
