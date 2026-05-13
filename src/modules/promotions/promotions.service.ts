@@ -3,7 +3,7 @@ import {
   removePromotionsById,
   selectPromotions,
   selectPromotionsById,
-  updatePromotionsById,
+  updatePromotionsById as updatePromotionsByIdRepository,
 } from "./promotions.repository";
 
 export async function getPromotions() {
@@ -22,7 +22,7 @@ export async function updatePromotionsById(
   id: string,
   payload: Record<string, unknown>
 ) {
-  return updatePromotionsById(id, payload);
+  return updatePromotionsByIdRepository(id, payload);
 }
 
 export async function deletePromotionsById(id: string) {

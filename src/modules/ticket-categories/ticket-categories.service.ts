@@ -3,7 +3,7 @@ import {
   removeTicketCategoriesById,
   selectTicketCategories,
   selectTicketCategoriesById,
-  updateTicketCategoriesById,
+  updateTicketCategoriesById as updateTicketCategoriesByIdRepository,
 } from "./ticket-categories.repository";
 
 export async function getTicketCategories() {
@@ -22,7 +22,7 @@ export async function updateTicketCategoriesById(
   id: string,
   payload: Record<string, unknown>
 ) {
-  return updateTicketCategoriesById(id, payload);
+  return updateTicketCategoriesByIdRepository(id, payload);
 }
 
 export async function deleteTicketCategoriesById(id: string) {
