@@ -3,7 +3,7 @@ import {
   removeEventsById,
   selectEvents,
   selectEventsById,
-  updateEventsById,
+  updateEventsById as updateEventRepositoryById,
 } from "./events.repository";
 
 export async function getEvents() {
@@ -18,11 +18,11 @@ export async function createEvents(payload: Record<string, unknown>) {
   return insertEvents(payload);
 }
 
-export async function updateEventsById(
+export async function updateEvents(
   id: string,
   payload: Record<string, unknown>
 ) {
-  return updateEventsById(id, payload);
+  return updateEventRepositoryById(id, payload);
 }
 
 export async function deleteEventsById(id: string) {

@@ -1,46 +1,19 @@
-import { Elysia, t } from "elysia";
-import {
-  createEvents,
-  deleteEventsById,
-  getEvents,
-  getEventsById,
-  updateEventsById,
-} from "./events.service";
+import { Elysia } from "elysia";
 
 export const eventRoutes = new Elysia({ prefix: "/events" })
-  .get("/", async () => ({
-    success: true,
-    data: await getEvents(),
-  }))
-
-  .get("/:id", async ({ params }) => ({
-    success: true,
-    data: await getEventsById(params.id),
-  }))
-
-  .post(
-    "/",
-    async ({ body }) => ({
+  .get("/", () => {
+    return {
       success: true,
-      data: await createEvents(body),
-    }),
-    {
-      body: t.Record(t.String(), t.Any()),
-    }
-  )
-
-  .patch(
-    "/:id",
-    async ({ params, body }) => ({
+      message: "GET all events success",
+      data: [],
+    };
+  })
+  .get("/:id", ({ params }) => {
+    return {
       success: true,
-      data: await updateEventsById(params.id, body),
-    }),
-    {
-      body: t.Record(t.String(), t.Any()),
-    }
-  )
-
-  .delete("/:id", async ({ params }) => ({
-    success: true,
-    data: await deleteEventsById(params.id),
-  }));
+      message: "GET event by id success",
+      data: {
+        id: params.id,
+      },
+    };
+  });
